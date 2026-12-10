@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Terms of Service — TidyBoxHub</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .legal-wrap h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.025em; }
+    .legal-wrap h2 { margin: 28px 0 10px; font-size: 1.15rem; }
+    .legal-wrap p { margin: 0 0 14px; color: var(--text-secondary); }
+    .legal-link { color: var(--cobalt); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub Logo" />
+        <span>TidyBoxHub</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <a href="index.html" class="btn btn-outline-light btn-sm" data-i18n="back_home">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <h1 data-i18n="h1">Terms of Service</h1>
+    <p class="mono" style="font-size:0.84rem;" data-i18n="updated">Last Updated: December 2026</p>
+
+    <h2 data-i18n="s1_t">1. License Grant &amp; Device Limits</h2>
+    <p data-i18n="s1_p">
+      TidyBoxHub grants you a non-exclusive license to use the software according to your selected tier: Free (1 device), Pro or Lifetime (up to 3 personal devices), and Team &amp; Legal (per-seat licensing up to 5 devices per team workspace).
+    </p>
+
+    <h2 data-i18n="s2_t">2. User Backups &amp; Safety Controls</h2>
+    <p data-i18n="s2_p">
+      TidyBoxHub provides full Dry-Run execution previews and a 1-Click Undo Journal before modifying files. However, you remain responsible for maintaining independent backups of irreplaceable documents prior to bulk cleanup or deletion operations.
+    </p>
+
+    <h2 data-i18n="s3_t">3. Subscriptions, Billing &amp; Refunds</h2>
+    <p>
+      <span data-i18n="s3_p1">Desktop and web subscriptions are billed via our Merchant of Record, Paddle, and may be canceled before renewal at any time. Refund requests are governed by our</span>
+      <a href="refund-policy.html" class="legal-link" data-i18n="s3_link">14-Day Refund Policy</a>
+      <span data-i18n="s3_p2">or by Google Play / Apple App Store policies for mobile purchases.</span>
+    </p>
+
+    <h2 data-i18n="s4_t">4. Contact</h2>
+    <p>
+      <span data-i18n="s4_p">Questions about these terms? Reach us at</span>
+      <a href="mailto:ahmedsamara1277@gmail.com" class="legal-link">ahmedsamara1277@gmail.com</a>.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const DICT = {
+        en: {
+          page_title: "Terms of Service — TidyBoxHub",
+          back_home: "Back to Home",
+          h1: "Terms of Service",
+          updated: "Last Updated: December 2026",
+          s1_t: "1. License Grant & Device Limits",
+          s1_p: "TidyBoxHub grants you a non-exclusive license to use the software according to your selected tier: Free (1 device), Pro or Lifetime (up to 3 personal devices), and Team & Legal (per-seat licensing).",
+          s2_t: "2. User Backups & Safety Controls",
+          s2_p: "TidyBoxHub provides full Dry-Run execution previews and a 1-Click Undo Journal before modifying files. However, you remain responsible for maintaining independent backups of irreplaceable documents prior to bulk cleanup or deletion operations.",
+          s3_t: "3. Subscriptions, Billing & Refunds",
+          s3_p1: "Desktop and web subscriptions are billed via our Merchant of Record, Paddle, and may be canceled before renewal at any time. Refund requests are governed by our",
+          s3_link: "14-Day Refund Policy",
+          s3_p2: "or by Google Play / Apple App Store policies for mobile purchases.",
+          s4_t: "4. Contact",
+          s4_p: "Questions about these terms? Reach us at"
+        },
+        ar: {
+          page_title: "شروط الاستخدام — TidyBoxHub",
+          back_home: "العودة للرئيسية",
+          h1: "شروط الاستخدام",
+          updated: "آخر تحديث: ديسمبر 2026",
+          s1_t: "1. الترخيص والاستخدام",
+          s1_p: "يُمنح المستخدم ترخيصاً غير حصري لاستخدام تطبيق TidyBoxHub وفق الباقة المختارة: الباقة المجانية لجهاز واحد، وباقات Pro وLifetime حتى 3 أجهزة، وباقة Teams بحسب عدد المقاعد.",
+          s2_t: "2. مسؤولية النسخ الاحتياطي والتحكم الآمن",
+          s2_p: "يوفر التطبيق معاينة مسبقة (Dry-Run) وسجل تراجع (Undo Journal) لحماية ملفاتك، ومع ذلك يظل المستخدم مسؤولاً عن الاحتفاظ بنسخ احتياطية للمستندات بالغة الأهمية قبل إجراء عمليات الحذف الجماعي.",
+          s3_t: "3. الاشتراكات والاسترداد",
+          s3_p1: "تُدار اشتراكات الويب وسطح المكتب عبر شريكنا التجاري Paddle، ويمكنك إلغاء التجديد التلقائي في أي وقت. تخضع طلبات الاسترداد إلى",
+          s3_link: "سياسة الاسترداد (14 يوماً)",
+          s3_p2: "أو لسياسات Google Play وApple App Store لمشتريات الجوال.",
+          s4_t: "4. التواصل",
+          s4_p: "للاستفسار حول هذه الشروط، تواصل معنا عبر:"
+        }
+      };
+
+      const cfg = window.TIDYBOXHUB_CONFIG || {};
+      let lang = "en";
+      try {
+        lang = localStorage.getItem("tidyboxhub_lang") || cfg.defaultLanguage || "en";
+      } catch (_e) {}
+
+      function apply(next) {
+        lang = next === "ar" ? "ar" : "en";
+        try { localStorage.setItem("tidyboxhub_lang", lang); } catch (_e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        const t = DICT[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.title = t.page_title;
+        document.getElementById("langToggleLabel").textContent = lang === "ar" ? "English" : "العربية";
+      }
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        apply(lang === "en" ? "ar" : "en");
+      });
+      apply(lang);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "TidyBoxHub",
+  "description": "TidyBoxHub — منظومة هندسة الملفات الذكية، كشف التكرارات والصور المتطابقة، ومعالجة PDF محلياً بخصوصية 100%.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

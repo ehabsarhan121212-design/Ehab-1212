@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Account Portal — TidyBoxHub</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .account-shell {
+      width: min(980px, 100% - 32px);
+      margin: 44px auto 72px;
+      display: grid;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .list-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-canvas);
+      flex-wrap: wrap;
+    }
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+    }
+    .error-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub Logo" />
+        <span>TidyBoxHub</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <a href="index.html" class="btn btn-outline-light btn-sm" data-i18n="back_home">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-shell">
+    <!-- Signed-out Gate -->
+    <section id="authCard" class="panel" style="text-align:center; padding:44px 28px;">
+      <span class="plan-pill" data-i18n="portal_kicker">Unified Account Portal</span>
+      <h1 style="margin:14px 0 10px; font-size:clamp(1.6rem, 3vw, 2.2rem);" data-i18n="signin_title">Sign in to manage devices &amp; synced rules</h1>
+      <p style="margin:0 auto 24px; max-width:560px; color:var(--text-secondary);" data-i18n="signin_desc">
+        Use the same Google account across Android, macOS, Windows, and Web to keep your plan status, registered devices, and custom sorting rules in sync. Your personal files never leave your device.
+      </p>
+      <div id="authErrorBox" class="error-box" style="display:none; max-width:560px; margin:0 auto 18px; text-align:start;"></div>
+      <button id="googleSignInBtn" type="button" class="btn btn-primary" data-i18n="signin_btn">Sign in with Google</button>
+    </section>
+
+    <!-- Signed-in Dashboard -->
+    <section id="dashboardWrap" style="display:none; gap:20px;">
+      <div class="panel">
+        <div class="panel-row">
+          <div>
+            <span id="planBadge" class="plan-pill mono">FREE</span>
+            <h1 id="userDisplayName" style="margin:10px 0 4px; font-size:1.55rem;">TidyBoxHub User</h1>
+            <p id="userEmailText" class="mono" style="margin:0; color:var(--text-secondary); font-size:0.86rem;"></p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="index.html#pricing" class="btn btn-primary btn-sm" data-i18n="upgrade_btn">Manage / Upgrade Plan</a>
+            <button id="signOutBtn" type="button" class="btn btn-outline-dark btn-sm" data-i18n="signout_btn">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-row">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.18rem;" data-i18n="devices_title">Linked Devices</h2>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="devices_desc">
+              Android phones, Macs, and Windows PCs connected to this account.
+            </p>
+          </div>
+          <button id="registerWebBtn" type="button" class="btn btn-outline-dark btn-sm" data-i18n="reg_web_btn">Register This Browser</button>
+        </div>
+        <div id="devicesList" class="list-stack"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-row">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.18rem;" data-i18n="rules_title">Synced Custom Sorting Rules</h2>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="rules_desc">
+              Rules pushed from Android appear here immediately for export to macOS or Windows.
+            </p>
+          </div>
+          <button id="exportJsonBtn" type="button" class="btn btn-primary btn-sm" data-i18n="export_rules_btn">Download JSON for Desktop</button>
+        </div>
+        <div id="rulesList" class="list-stack"></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 6px; font-size:1.18rem;" data-i18n="dl_title">Direct App Installers</h2>
+        <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.9rem;" data-i18n="dl_desc">
+          Install TidyBoxHub locally on every device using the links configured in config.js.
+        </p>
+        <div class="grid-3">
+          <button type="button" class="btn btn-outline-dark" data-download="macos">macOS (.DMG)</button>
+          <button type="button" class="btn btn-outline-dark" data-download="windows">Windows (.EXE)</button>
+          <button type="button" class="btn btn-outline-dark" data-download="android">Android</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFirestore, doc, collection, onSnapshot, getDoc, setDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const DICT = {
+      en: {
+        page_title: "Account Portal — TidyBoxHub",
+        back_home: "Back to Home",
+        portal_kicker: "Unified Account Portal",
+        signin_title: "Sign in to manage devices & synced rules",
+        signin_desc: "Use the same Google account across Android, macOS, Windows, and Web to keep your plan status, registered devices, and custom sorting rules in sync. Your personal files never leave your device.",
+        signin_btn: "Sign in with Google",
+        upgrade_btn: "Manage / Upgrade Plan",
+        signout_btn: "Sign Out",
+        devices_title: "Linked Devices",
+        devices_desc: "Android phones, Macs, and Windows PCs connected to this account.",
+        reg_web_btn: "Register This Browser",
+        rules_title: "Synced Custom Sorting Rules",
+        rules_desc: "Rules pushed from Android appear here immediately for export to macOS or Windows.",
+        export_rules_btn: "Download JSON for Desktop",
+        dl_title: "Direct App Installers",
+        dl_desc: "Install TidyBoxHub locally on every device using the links configured in config.js.",
+        no_devices: "No devices registered yet. Sign in on Android or click Register This Browser.",
+        no_rules: "No synced rules yet. Create rules in the Android app and tap Push Rules to Cloud.",
+        remove_btn: "Remove",
+        unauth_domain_tip: "Authorize this domain in Firebase Console -> Authentication -> Settings -> Authorized domains."
+      },
+      ar: {
+        page_title: "بوابة الحساب — TidyBoxHub",
+        back_home: "العودة للرئيسية",
+        portal_kicker: "بوابة الحساب الموحد",
+        signin_title: "سجّل الدخول لإدارة أجهزتك وقواعدك المتزامنة",
+        signin_desc: "استخدم نفس حساب Google على Android وmacOS وWindows والويب لمزامنة باقتك، أجهزتك المرتبطة، وقواعد الفرز المخصصة. تبقى ملفاتك محلية 100% على جهازك.",
+        signin_btn: "تسجيل الدخول بحساب Google",
+        upgrade_btn: "ترقية / إدارة الباقة",
+        signout_btn: "تسجيل الخروج",
+        devices_title: "الأجهزة المرتبطة",
+        devices_desc: "الهواتف وأجهزة Mac وWindows المرتبطة بهذا الحساب.",
+        reg_web_btn: "تسجيل هذا المتصفح",
+        rules_title: "قواعد الفرز المتزامنة",
+        rules_desc: "القواعد المرفوعة من تطبيق أندرويد تظهر هنا لتصديرها فوراً إلى Mac أو Windows.",
+        export_rules_btn: "تنزيل JSON لسطح المكتب",
+        dl_title: "روابط تثبيت التطبيقات",
+        dl_desc: "ثبّت TidyBoxHub محلياً على كل أجهزتك عبر الروابط المحددة في config.js.",
+        no_devices: "لا توجد أجهزة مسجلة بعد. سجّل الدخول من أندرويد أو أضف هذا المتصفح.",
+        no_rules: "لا توجد قواعد متزامنة بعد. أضف قواعدك في تطبيق أندرويد واضغط رفع القواعد للسحابة.",
+        remove_btn: "إزالة",
+        unauth_domain_tip: "أضف نطاق الموقع في Firebase Console -> Authentication -> Settings -> Authorized domains."
+      }
+    };
+
+    const cfg = window.TIDYBOXHUB_CONFIG || {};
+    let lang = "en";
+    try { lang = localStorage.getItem("tidyboxhub_lang") || cfg.defaultLanguage || "en"; } catch (_e) {}
+
+    function applyLang(next) {
+      lang = next === "ar" ? "ar" : "en";
+      try { localStorage.setItem("tidyboxhub_lang", lang); } catch (_e) {}
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      const t = DICT[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.title = t.page_title;
+      document.getElementById("langToggleLabel").textContent = lang === "ar" ? "English" : "العربية";
+      renderLists();
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+
+    const fbCfg = cfg.firebase || {};
+    const app = initializeApp({
+      apiKey: fbCfg.apiKey,
+      authDomain: fbCfg.authDomain,
+      projectId: fbCfg.projectId,
+      storageBucket: fbCfg.storageBucket,
+      messagingSenderId: fbCfg.messagingSenderId,
+      appId: fbCfg.appId
+    });
+    const auth = getAuth(app);
+    const db = getFirestore(app, fbCfg.databaseId);
+
+    const authCard = document.getElementById("authCard");
+    const dashboardWrap = document.getElementById("dashboardWrap");
+    const authErrorBox = document.getElementById("authErrorBox");
+    let unsubProfile = null;
+    let unsubDevices = null;
+    let unsubRules = null;
+    let currentUid = null;
+    let latestDevices = [];
+    let latestRules = [];
+
+    function clearListeners() {
+      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+      if (unsubDevices) { unsubDevices(); unsubDevices = null; }
+      if (unsubRules) { unsubRules(); unsubRules = null; }
+    }
+
+    function renderLists() {
+      const t = DICT[lang];
+      const devList = document.getElementById("devicesList");
+      const ruleList = document.getElementById("rulesList");
+      if (!devList || !ruleList) return;
+
+      if (!latestDevices.length) {
+        devList.innerHTML = `<div class="notice-box">${t.no_devices}</div>`;
+      } else {
+        devList.innerHTML = "";
+        latestDevices.forEach((d) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          const info = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = d.deviceName || d.id;
+          const meta = document.createElement("div");
+          meta.className = "mono";
+          meta.style.cssText = "font-size:0.78rem; color:var(--text-secondary);";
+          meta.textContent = `${d.platform || "DEVICE"} • v${d.appVersion || "1.0"}`;
+          info.appendChild(title);
+          info.appendChild(meta);
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "btn btn-outline-dark btn-sm";
+          rmBtn.textContent = t.remove_btn;
+          rmBtn.addEventListener("click", async () => {
+            if (currentUid) await deleteDoc(doc(db, "users", currentUid, "devices", d.id));
+          });
+          row.appendChild(info);
+          row.appendChild(rmBtn);
+          devList.appendChild(row);
+        });
+      }
+
+      if (!latestRules.length) {
+        ruleList.innerHTML = `<div class="notice-box">${t.no_rules}</div>`;
+      } else {
+        ruleList.innerHTML = "";
+        latestRules.forEach((r) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          const info = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = `${r.targetFolder} (${r.ruleType})`;
+          const meta = document.createElement("div");
+          meta.className = "mono";
+          meta.style.cssText = "font-size:0.8rem; color:var(--text-secondary);";
+          meta.textContent = r.rawValue || "";
+          info.appendChild(title);
+          info.appendChild(meta);
+          const orderBadge = document.createElement("span");
+          orderBadge.className = "plan-pill mono";
+          orderBadge.textContent = `#${(r.priorityOrder ?? 0) + 1}`;
+          row.appendChild(info);
+          row.appendChild(orderBadge);
+          ruleList.appendChild(row);
+        });
+      }
+    }
+
+    async function ensureWebProfile(user) {
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+      const name = (user.displayName || "TidyBoxHub User").slice(0, 80);
+      const email = (user.email || "").slice(0, 160);
+      if (!snap.exists()) {
+        const payload = {
+          userId: user.uid,
+          displayName: name,
+          planTier: "FREE",
+          preferredLanguage: lang === "ar" ? "ARABIC" : "ENGLISH",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        if (email) payload.email = email;
+        await setDoc(userRef, payload);
+      } else {
+        const patch = { displayName: name, updatedAt: serverTimestamp() };
+        if (email) patch.email = email;
+        await updateDoc(userRef, patch);
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      clearListeners();
+      if (!user) {
+        currentUid = null;
+        latestDevices = [];
+        latestRules = [];
+        authCard.style.display = "block";
+        dashboardWrap.style.display = "none";
+        return;
+      }
+      currentUid = user.uid;
+      authCard.style.display = "none";
+      dashboardWrap.style.display = "grid";
+      document.getElementById("userDisplayName").textContent = user.displayName || "TidyBoxHub User";
+      document.getElementById("userEmailText").textContent = user.email || "";
+
+      try { await ensureWebProfile(user); } catch (_e) {}
+
+      unsubProfile = onSnapshot(doc(db, "users", user.uid), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          document.getElementById("planBadge").textContent = d.planTier || "FREE";
+          document.getElementById("userDisplayName").textContent = d.displayName || "TidyBoxHub User";
+          if (d.email) document.getElementById("userEmailText").textContent = d.email;
+        }
+      });
+
+      unsubDevices = onSnapshot(
+        query(collection(db, "users", user.uid, "devices"), orderBy("lastSeenAt", "desc")),
+        (snap) => {
+          latestDevices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderLists();
+        }
+      );
+
+      unsubRules = onSnapshot(
+        query(collection(db, "users", user.uid, "rules"), orderBy("priorityOrder", "asc")),
+        (snap) => {
+          latestRules = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderLists();
+        }
+      );
+    });
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      authErrorBox.style.display = "none";
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const isUnauth = err && err.code === "auth/unauthorized-domain";
+        authErrorBox.textContent = isUnauth
+          ? `${err.message} — ${DICT[lang].unauth_domain_tip}`
+          : (err && err.message ? err.message : "Sign-in failed");
+        authErrorBox.style.display = "block";
+      }
+    });
+
+    document.getElementById("signOutBtn").addEventListener("click", async () => {
+      clearListeners();
+      await signOut(auth);
+    });
+
+    document.getElementById("registerWebBtn").addEventListener("click", async () => {
+      if (!currentUid) return;
+      const devRef = doc(db, "users", currentUid, "devices", "web_browser_primary");
+      const snap = await getDoc(devRef);
+      const label = (navigator.platform || "Web Browser").slice(0, 60);
+      if (!snap.exists()) {
+        await setDoc(devRef, {
+          deviceName: `${label} (Web)`,
+          platform: "WEB",
+          appVersion: "1.0",
+          lastSeenAt: serverTimestamp(),
+          createdAt: serverTimestamp()
+        });
+      } else {
+        await updateDoc(devRef, {
+          deviceName: `${label} (Web)`,
+          platform: "WEB",
+          appVersion: "1.0",
+          lastSeenAt: serverTimestamp()
+        });
+      }
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const keyMap = {
+        FILENAME_KEYWORDS: "كلمات مفتاحية في الاسم",
+        FILE_EXTENSIONS: "امتدادات الملفات",
+        PATH_FRAGMENT: "جزء من المسار"
+      };
+      const out = latestRules.map((r) => ({
+        type: keyMap[r.ruleType] || r.ruleType,
+        value: r.rawValue,
+        target: r.targetFolder
+      }));
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tidyboxhub_rules.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.querySelectorAll("[data-download]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-download");
+        const direct = (cfg.downloads && cfg.downloads[key]) || "";
+        let url = direct.trim();
+        if (!url) {
+          let repo = (cfg.githubRepo || "").trim();
+          if (!repo && window.location.hostname.endsWith(".github.io")) {
+            const owner = window.location.hostname.split(".")[0];
+            const seg = window.location.pathname.split("/").filter(Boolean)[0];
+            if (owner && seg) repo = `${owner}/${seg}`;
+          }
+          const assetMap = {
+            macos: "TidyBoxHub.dmg",
+            windows: "TidyBoxHub.exe",
+            android: "TidyBoxHub-android.apk"
+          };
+          if (repo && assetMap[key]) {
+            url = `https://github.com/${repo}/releases/latest/download/${assetMap[key]}`;
+          }
+        }
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        } else {
+          window.location.href = "index.html#downloads";
+        }
+      });
+    });
+
+    applyLang(lang);
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated TidyBoxHub user account, plan tier, and language preference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this account profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in account drawer and desktop/web portal."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Google account email address (private to the owner)."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["FREE", "PRO_MONTHLY", "PRO_ANNUAL", "LIFETIME", "TEAM"],
+          "description": "Subscription or lifetime license tier. New client profiles must initialize as FREE."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ARABIC", "ENGLISH"],
+          "description": "Preferred UI language synced across devices."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account profile was first created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest account profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "planTier", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "UserDevice": {
+      "title": "UserDevice",
+      "description": "Registered device linked to a user's TidyBoxHub account (Android, macOS, Windows, or Web).",
+      "type": "object",
+      "properties": {
+        "deviceName": {
+          "type": "string",
+          "description": "Human-readable device label (e.g., Pixel 8, MacBook Air)."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["ANDROID", "MACOS", "WINDOWS", "WEB"],
+          "description": "Operating system platform of the registered device."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Installed application version string."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last device check-in (FieldValue.serverTimestamp())."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the device was registered (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["deviceName", "platform", "appVersion", "lastSeenAt", "createdAt"]
+    },
+    "CloudSortingRule": {
+      "title": "CloudSortingRule",
+      "description": "Priority-ordered file sorting rule synced across a user's devices.",
+      "type": "object",
+      "properties": {
+        "ruleType": {
+          "type": "string",
+          "enum": ["FILENAME_KEYWORDS", "FILE_EXTENSIONS", "PATH_FRAGMENT"],
+          "description": "Rule matching strategy matching RuleType enum names."
+        },
+        "rawValue": {
+          "type": "string",
+          "description": "Comma-separated keywords, extensions, or path fragments."
+        },
+        "targetFolder": {
+          "type": "string",
+          "description": "Destination subfolder name for matching files."
+        },
+        "priorityOrder": {
+          "type": "integer",
+          "description": "Zero-based evaluation priority order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the rule was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last rule edit (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["ruleType", "rawValue", "targetFolder", "priorityOrder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private account profile and subscription metadata strictly isolated to owner userId."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/UserDevice" },
+      "description": "Registered devices associated with the owner's TidyBoxHub account."
+    },
+    "/users/{userId}/rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/CloudSortingRule" },
+      "description": "Synced custom file-sorting rules belonging to the owner."
+    }
+  }
+}

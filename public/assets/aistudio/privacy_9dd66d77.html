@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Privacy Policy — TidyBoxHub</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .legal-wrap h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.025em; }
+    .legal-wrap h2 { margin: 28px 0 10px; font-size: 1.15rem; }
+    .legal-wrap p { margin: 0 0 14px; color: var(--text-secondary); }
+    .legal-link { color: var(--cobalt); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub Logo" />
+        <span>TidyBoxHub</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <a href="index.html" class="btn btn-outline-light btn-sm" data-i18n="back_home">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <h1 data-i18n="h1">Privacy Policy</h1>
+    <p class="mono" style="font-size:0.84rem;" data-i18n="updated">Last Updated: December 2026</p>
+
+    <h2 data-i18n="s1_t">1. 100% Local-First Processing</h2>
+    <p data-i18n="s1_p">
+      TidyBoxHub applications on macOS, Windows, and Android process all files, duplicate hashes, dHash image comparisons, sorting rules, and PDF documents strictly on your local device. We never upload, read, index, or transmit your personal files or folder names to external servers.
+    </p>
+
+    <h2 data-i18n="s2_t">2. System Permissions &amp; Security (Android SAF &amp; Desktop)</h2>
+    <p data-i18n="s2_p">
+      On Android, TidyBoxHub uses the official Storage Access Framework (SAF) and only accesses folders or files that you explicitly select. We do not request broad storage permissions (such as MANAGE_EXTERNAL_STORAGE) or collect device telemetry.
+    </p>
+
+    <h2 data-i18n="s3_t">3. Payments &amp; Subscriptions</h2>
+    <p data-i18n="s3_p">
+      Desktop and web orders are processed by our Merchant of Record, Paddle, which handles global tax compliance and invoicing. Mobile subscriptions are processed via Google Play, Apple App Store, and RevenueCat. TidyBoxHub never stores credit card details.
+    </p>
+
+    <h2 data-i18n="s4_t">4. Contact</h2>
+    <p>
+      <span data-i18n="s4_p">For privacy questions or data inquiries, contact us at</span>
+      <a href="mailto:ahmedsamara1277@gmail.com" class="legal-link">ahmedsamara1277@gmail.com</a>.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const DICT = {
+        en: {
+          page_title: "Privacy Policy — TidyBoxHub",
+          back_home: "Back to Home",
+          h1: "Privacy Policy",
+          updated: "Last Updated: December 2026",
+          s1_t: "1. 100% Local-First Processing",
+          s1_p: "TidyBoxHub applications on macOS, Windows, and Android process all files, duplicate hashes, dHash image comparisons, sorting rules, and PDF documents strictly on your local device. We never upload, read, index, or transmit your personal files or folder names to external servers.",
+          s2_t: "2. System Permissions & Security (Android SAF & Desktop)",
+          s2_p: "On Android, TidyBoxHub uses the official Storage Access Framework (SAF) and only accesses folders or files that you explicitly select. We do not request broad storage permissions or collect device telemetry.",
+          s3_t: "3. Payments & Subscriptions",
+          s3_p: "Desktop and web orders are processed by our Merchant of Record, Paddle, which handles global tax compliance and invoicing. Mobile subscriptions are processed via Google Play, Apple App Store, and RevenueCat. TidyBoxHub never stores credit card details.",
+          s4_t: "4. Contact",
+          s4_p: "For privacy questions or data inquiries, contact us at"
+        },
+        ar: {
+          page_title: "سياسة الخصوصية — TidyBoxHub",
+          back_home: "العودة للرئيسية",
+          h1: "سياسة الخصوصية",
+          updated: "آخر تحديث: ديسمبر 2026",
+          s1_t: "1. المعالجة المحلية الكاملة (100% Local-First)",
+          s1_p: "تعمل تطبيقات TidyBoxHub على أنظمة macOS وWindows وAndroid بشكل محلي بالكامل على جهازك. لا يتم رفع ملفاتك أو صورك أو مستندات PDF أو أسماء مجلداتك أو إرسالها إلى أي خادم خارجي مطلقاً.",
+          s2_t: "2. صلاحيات النظام والأمان (Android SAF وسطح المكتب)",
+          s2_p: "على نظام أندرويد، يعتمد التطبيق على إطار عمل Storage Access Framework (SAF) الرسمي، ولا يصل إلا للمجلدات أو الملفات التي تمنحها أنت الإذن يدوياً، دون طلب أذونات تخزين شاملة أو جمع بيانات الجهاز.",
+          s3_t: "3. بيانات الدفع والاشتراكات",
+          s3_p: "تتم معالجة مدفوعات الويب وسطح المكتب عبر شريكنا بصفته تاجر سجل (Paddle)، بينما تُدار اشتراكات الجوال عبر Google Play وApple App Store وRevenueCat. لا يقوم TidyBoxHub بتخزين بيانات بطاقتك البنكية.",
+          s4_t: "4. التواصل",
+          s4_p: "لأي استفسار حول الخصوصية، تواصل معنا عبر البريد الإلكتروني:"
+        }
+      };
+
+      const cfg = window.TIDYBOXHUB_CONFIG || {};
+      let lang = "en";
+      try {
+        lang = localStorage.getItem("tidyboxhub_lang") || cfg.defaultLanguage || "en";
+      } catch (_e) {}
+
+      function apply(next) {
+        lang = next === "ar" ? "ar" : "en";
+        try { localStorage.setItem("tidyboxhub_lang", lang); } catch (_e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        const t = DICT[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.title = t.page_title;
+        document.getElementById("langToggleLabel").textContent = lang === "ar" ? "English" : "العربية";
+      }
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        apply(lang === "en" ? "ar" : "en");
+      });
+      apply(lang);
+    })();
+  </script>
+</body>
+</html>

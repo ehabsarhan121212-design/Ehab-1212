@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">TidyBoxHub — Private File Engineering & Offline PDF Studio</title>
+  <meta name="description" content="TidyBoxHub: 100% local-first file deduplication, visual dHash photo cleanup, smart sorting rules, and offline PDF automation for macOS, Windows, and Android." />
+  <meta property="og:title" content="TidyBoxHub — Private File Engineering Across Every OS" />
+  <meta property="og:description" content="Byte-exact & visual deduplication, offline PDF automation, Dry-Run safety & 1-Click Undo on Mac, Windows, and Android." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub Logo" />
+        <span>TidyBoxHub</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#compare" data-i18n="nav_compare">Compare</a>
+        <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="account.html" data-i18n="nav_account">Account</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <a href="account.html" class="btn btn-outline-light btn-sm" data-i18n="nav_signin">Sign In</a>
+        <a href="#downloads" class="btn btn-primary btn-sm" data-i18n="nav_cta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">100% Local-First • Zero Cloud Uploads</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Organize every folder.</span><br />
+            <span class="headline-muted" data-i18n="hero_title_2">Keep every file private.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            One fast desktop and mobile engine that unifies smart sorting rules, exact &amp; visual photo deduplication, and offline PDF automation across macOS, Windows, and Android.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#downloads" class="btn btn-primary" data-i18n="hero_cta_primary">Download Free</a>
+            <a href="#pricing" class="btn btn-outline-light" data-i18n="hero_cta_secondary">Lifetime License — $49.99</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="mono">0 Bytes</strong>
+              <span data-i18n="m1_label">Uploaded to any server</span>
+            </div>
+            <div class="stat-item">
+              <strong class="mono">Dry-Run</strong>
+              <span data-i18n="m2_label">Preview before disk writes</span>
+            </div>
+            <div class="stat-item">
+              <strong class="mono">1-Click</strong>
+              <span data-i18n="m3_label">Full Undo Journal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Workbench Simulator -->
+        <div class="sim-panel" aria-label="Interactive TidyBoxHub Demo">
+          <div class="sim-header">
+            <div class="window-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+            <span class="mono" style="font-size:0.76rem; color:#a1a1aa;" data-i18n="sim_title">Interactive Demo • ~/Downloads</span>
+          </div>
+
+          <div class="sim-tabs">
+            <button type="button" class="sim-tab active" data-sim="chaos" data-i18n="sim_btn_chaos">1. Unsorted</button>
+            <button type="button" class="sim-tab" data-sim="dryrun" data-i18n="sim_btn_dry">2. Dry-Run</button>
+            <button type="button" class="sim-tab" data-sim="clean" data-i18n="sim_btn_clean">3. Organized</button>
+          </div>
+
+          <div class="sim-progress-track">
+            <div id="simProgressFill" class="sim-progress-fill"></div>
+          </div>
+
+          <div id="simList" class="sim-list"></div>
+
+          <div class="sim-footer">
+            <span id="simStatusText" class="mono" style="font-size:0.76rem; color:#93c5fd;"></span>
+            <button id="simNextBtn" type="button" class="btn btn-white btn-sm" data-i18n="sim_action_btn">Run Dry-Run →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="feat_kicker">Built for Precision</span>
+          <h2 data-i18n="feat_title">Four paid utilities unified in one local engine</h2>
+          <p data-i18n="feat_subtitle">Replace scattered folder organizers, duplicate photo finders, and cloud PDF subscriptions with one consistent workflow.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="f1_title">Byte-Exact SHA-256 / BLAKE2b</h3>
+            <p data-i18n="f1_desc">Three-stage hashing pipeline (File Size, 8KB Partial Hash, Full Hash) detects exact duplicates regardless of filename.</p>
+          </article>
+
+          <article class="feature-card delay-1" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <h3 data-i18n="f2_title">Visual Photo Similarity (dHash)</h3>
+            <p data-i18n="f2_desc">Perceptual 64-bit dHash catches resized and re-compressed duplicates while automatically preserving the highest-resolution original.</p>
+          </article>
+
+          <article class="feature-card delay-2" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            </div>
+            <h3 data-i18n="f3_title">Offline PDF Automation</h3>
+            <p data-i18n="f3_desc">Pick a single PDF for instant UTF-8 text extraction or batch merge folders locally with zero upload limits.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 data-i18n="f4_title">Smart Sort &amp; Portable JSON Rules</h3>
+            <p data-i18n="f4_desc">Auto-classify legal documents, IDs, and media, or share priority-ordered JSON rule packs across Mac, Windows, and Android.</p>
+          </article>
+
+          <article class="feature-card delay-1" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            </div>
+            <h3 data-i18n="f5_title">Dry-Run + 1-Click Undo Journal</h3>
+            <p data-i18n="f5_desc">Inspect every planned file move, merge, or deletion before execution, backed by a persistent one-click restore log.</p>
+          </article>
+
+          <article class="feature-card delay-2" data-reveal>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3 data-i18n="f6_title">Native Reliability Across OS</h3>
+            <p data-i18n="f6_desc">Unlike browser apps blocked by Safari and Firefox, our native desktop and Android SAF apps run reliably on 100% of devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Comparison Matrix -->
+    <section id="compare" class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="cmp_kicker">Transparent Comparison</span>
+          <h2 data-i18n="cmp_title">How TidyBoxHub stacks up</h2>
+          <p data-i18n="cmp_subtitle">A direct comparison against leading desktop organizers and cloud PDF suites.</p>
+        </div>
+
+        <div class="compare-wrap" data-reveal>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_feat">Capability / Privacy</th>
+                <th class="col-tidy">TidyBoxHub</th>
+                <th>File Juggler ($50)</th>
+                <th>Hazel ($42)</th>
+                <th>CleanMyMac ($39.95/yr)</th>
+                <th>Smallpdf / iLovePDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1">100% Local Processing (Zero Cloud)</td>
+                <td class="col-tidy" data-i18n="cmp_100">Yes (100%)</td>
+                <td data-i18n="cmp_yes">Yes</td>
+                <td data-i18n="cmp_yes">Yes</td>
+                <td data-i18n="cmp_yes">Yes</td>
+                <td data-i18n="cmp_cloud">Cloud Upload</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2">Dry-Run Preview + 1-Click Undo</td>
+                <td class="col-tidy" data-i18n="cmp_yes_both">Both Included</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_no_preview">No Preview</td>
+                <td data-i18n="cmp_no_rules">No Sort Rules</td>
+                <td data-i18n="cmp_no">No</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3">Visual Photo Similarity (dHash)</td>
+                <td class="col-tidy" data-i18n="cmp_yes">Yes</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_mac_only">Mac Only</td>
+                <td data-i18n="cmp_no">No</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4">Offline PDF Merge &amp; Text Extract</td>
+                <td class="col-tidy" data-i18n="cmp_yes">Yes</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_no">No</td>
+                <td data-i18n="cmp_daily_limit">Task / Size Caps</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r5">Supported Platforms</td>
+                <td class="col-tidy" data-i18n="cmp_all_os">Mac + Win + Android</td>
+                <td data-i18n="cmp_win_only">Windows Only</td>
+                <td data-i18n="cmp_mac_only">Mac Only</td>
+                <td data-i18n="cmp_mac_only">Mac Only</td>
+                <td data-i18n="cmp_web_cloud">Web / Cloud</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r6">One-Time Lifetime Option</td>
+                <td class="col-tidy" data-i18n="cmp_life_tidy">$49.99 (3 devices)</td>
+                <td data-i18n="cmp_life_fj">$50 (Windows)</td>
+                <td data-i18n="cmp_life_hazel">$42 (Mac only)</td>
+                <td data-i18n="cmp_life_cmm">$89.95 (1 major ver.)</td>
+                <td data-i18n="cmp_sub_only">Subscription Only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms / Downloads -->
+    <section id="downloads" class="section section-dark">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="dl_kicker">Native Installers</span>
+          <h2 data-i18n="dl_title">Download TidyBoxHub for every device</h2>
+          <p data-i18n="dl_subtitle">Fast native performance offline without browser file-picker restrictions.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="platform-card" data-reveal>
+            <div>
+              <div class="platform-top">
+                <span class="platform-meta mono">macOS 12+ • DMG</span>
+              </div>
+              <h3 data-i18n="dl_mac_title">TidyBoxHub for Mac</h3>
+              <p data-i18n="dl_mac_desc">Native macOS bundle (TidyBoxHub.dmg) with offline PyMuPDF processing and Finder integration.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-download="macos" data-i18n="dl_mac_btn">Download .DMG</button>
+          </article>
+
+          <article class="platform-card delay-1" data-reveal>
+            <div>
+              <div class="platform-top">
+                <span class="platform-meta mono">Windows 10/11 x64 • EXE</span>
+              </div>
+              <h3 data-i18n="dl_win_title">TidyBoxHub for Windows</h3>
+              <p data-i18n="dl_win_desc">Single-file TidyBoxHub.exe with Windows long-path support and multi-folder automation.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-download="windows" data-i18n="dl_win_btn">Download .EXE</button>
+          </article>
+
+          <article class="platform-card delay-2" data-reveal>
+            <div>
+              <div class="platform-top">
+                <span class="platform-meta mono">Android 7+ • SAF</span>
+              </div>
+              <h3 data-i18n="dl_and_title">TidyBoxHub for Android</h3>
+              <p data-i18n="dl_and_desc">Material 3 Jetpack Compose app with bilingual UI and zero-permission Storage Access Framework.</p>
+            </div>
+            <button type="button" class="btn btn-white" data-download="android" data-i18n="dl_and_btn">Get on Android</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="price_kicker">Simple, Transparent Pricing</span>
+          <h2 data-i18n="price_title">Start free, or own it forever for $49.99</h2>
+          <p data-i18n="price_subtitle">Desktop checkout managed by Paddle (Merchant of Record) with global VAT/GST handling built in.</p>
+        </div>
+
+        <div class="billing-toggle-wrap" data-reveal>
+          <div class="billing-switch" role="group" aria-label="Billing interval">
+            <button id="billAnnualBtn" type="button" class="active" data-i18n="bill_annual">Annual</button>
+            <button id="billMonthlyBtn" type="button" data-i18n="bill_monthly">Monthly</button>
+          </div>
+          <span class="save-badge" data-i18n="bill_save">Save 53% with Annual ($44.99/yr)</span>
+        </div>
+
+        <div class="grid-4">
+          <article class="pricing-card" data-reveal>
+            <div>
+              <h3 data-i18n="p1_name">Free</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin:0;" data-i18n="p1_tag">No harsh 2-task daily limit</p>
+              <div class="price-row">
+                <span class="price-amount mono">$0</span>
+                <span class="price-period" data-i18n="p1_period">forever</span>
+              </div>
+              <ul class="pricing-list">
+                <li data-i18n="p1_f1">Basic cleanup &amp; exact dedup</li>
+                <li data-i18n="p1_f2">Reasonable PDF file size cap</li>
+                <li data-i18n="p1_f3">1 custom sorting rule</li>
+                <li data-i18n="p1_f4">Full Dry-Run preview included</li>
+              </ul>
+            </div>
+            <a href="#downloads" class="btn btn-outline-dark" data-i18n="p1_cta">Download Free</a>
+          </article>
+
+          <article class="pricing-card featured delay-1" data-reveal>
+            <span class="popular-pill" data-i18n="p2_badge">Most Popular</span>
+            <div>
+              <h3 data-i18n="p2_name">Pro</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin:0;" data-i18n="p2_tag">Lower than Smallpdf &amp; Sortio</p>
+              <div class="price-row">
+                <span id="proPriceAmount" class="price-amount mono">$44.99</span>
+                <span id="proPricePeriod" class="price-period" data-i18n="p2_period_year">/ year ($3.75/mo)</span>
+              </div>
+              <ul class="pricing-list">
+                <li data-i18n="p2_f1">Unlimited rules &amp; folder batches</li>
+                <li data-i18n="p2_f2">Visual dHash duplicate photo finder</li>
+                <li data-i18n="p2_f3">Batch PDF merge &amp; UTF-8 extract</li>
+                <li data-i18n="p2_f4">JSON rule import/export sync</li>
+                <li data-i18n="p2_f5">Covers Mac + Windows + Android</li>
+              </ul>
+            </div>
+            <button id="proCheckoutBtn" type="button" class="btn btn-primary" data-checkout="pro" data-i18n="p2_cta">Upgrade to Pro</button>
+          </article>
+
+          <article class="pricing-card delay-2" data-reveal>
+            <div>
+              <h3 data-i18n="p3_name">Lifetime</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin:0;" data-i18n="p3_tag">One-time desktop ownership</p>
+              <div class="price-row">
+                <span class="price-amount mono">$49.99</span>
+                <span class="price-period" data-i18n="p3_period">one-time</span>
+              </div>
+              <ul class="pricing-list">
+                <li data-i18n="p3_f1">Permanent key for 2–3 devices</li>
+                <li data-i18n="p3_f2">Works on Windows &amp; macOS</li>
+                <li data-i18n="p3_f3">All Pro tools, zero recurring fees</li>
+                <li data-i18n="p3_f4">Minor updates for current version</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline-dark" data-checkout="lifetime" data-i18n="p3_cta">Buy Lifetime — $49.99</button>
+          </article>
+
+          <article class="pricing-card delay-3" data-reveal>
+            <div>
+              <h3 data-i18n="p4_name">Team &amp; Legal</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin:0;" data-i18n="p4_tag">For law, medical &amp; finance teams</p>
+              <div class="price-row">
+                <span class="price-amount mono">$4</span>
+                <span class="price-period" data-i18n="p4_period">/ user / mo ($39/yr)</span>
+              </div>
+              <ul class="pricing-list">
+                <li data-i18n="p4_f1">Centralized license management</li>
+                <li data-i18n="p4_f2">100% local zero-upload compliance</li>
+                <li data-i18n="p4_f3">Official B2B invoicing via Paddle</li>
+                <li data-i18n="p4_f4">Priority support &amp; shared JSON packs</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline-dark" data-checkout="teams" data-i18n="p4_cta">Choose Team</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="faq_kicker">FAQ</span>
+          <h2 data-i18n="faq_title">Clear answers on privacy &amp; licensing</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item open">
+            <button class="faq-question" type="button">
+              <span data-i18n="faq1_q">Why ship native Mac, Windows, and Android apps instead of a browser-only tool?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer" data-i18n="faq1_a">
+                Safari and Firefox block direct folder access APIs (showDirectoryPicker), leaving roughly 23% of browser users unsupported. Native apps run reliably offline for 100% of users.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span data-i18n="faq2_q">Do my sensitive PDFs or photos ever leave my device?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer" data-i18n="faq2_a">
+                Never. Hashing, perceptual dHash photo comparison, PDF merging/extraction, and file sorting execute 100% locally on your CPU with zero server uploads.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span data-i18n="faq3_q">What is the difference between Pro Annual and Lifetime ($49.99)?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer" data-i18n="faq3_a">
+                Lifetime ($49.99 one-time) grants permanent ownership of the current major release on 2–3 personal Windows or Mac devices, while Pro includes ongoing upgrades across desktop and mobile.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span data-i18n="faq4_q">How do Dry-Run and the Undo Journal protect my folders?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer" data-i18n="faq4_a">
+                Dry-Run shows a complete preview of every planned move, merge, or deletion before touching disk, and every move batch is recorded in a local Undo Journal for 1-click restoration.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:1.02rem;">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub" style="width:28px; height:28px;" />
+        <span>TidyBoxHub</span>
+      </div>
+      <div class="footer-links">
+        <a href="account.html" data-i18n="foot_account">Account Portal</a>
+        <a href="privacy.html" data-i18n="foot_privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="foot_terms">Terms of Service</a>
+        <a href="refund-policy.html" data-i18n="foot_refund">Refund Policy</a>
+        <a id="supportMailLink" href="mailto:ahmedsamara1277@gmail.com" data-i18n="foot_contact">Contact</a>
+      </div>
+      <div style="font-size:0.84rem;" data-i18n="foot_copy">© 2026 TidyBoxHub. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Setup Helper Modal -->
+  <div id="setupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Configure Link</h3>
+      <p id="modalBody"></p>
+      <pre id="modalCode" class="modal-code mono"></pre>
+      <div class="modal-actions">
+        <button id="modalCloseBtn" type="button" class="btn btn-primary btn-sm" data-i18n="modal_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

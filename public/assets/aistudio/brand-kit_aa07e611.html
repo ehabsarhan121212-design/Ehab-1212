@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Brand Identity — TidyBoxHub</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .brand-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-card.active {
+      grid-column: 1 / -1;
+      border: 2px solid var(--cobalt);
+      box-shadow: 0 24px 55px -16px var(--cobalt-glow);
+    }
+    .brand-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      margin-bottom: 8px;
+    }
+    .brand-tag.muted {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch i {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1px solid rgba(9, 9, 11, 0.14);
+    }
+    @media (max-width: 760px) {
+      .brand-grid { grid-template-columns: 1fr; }
+      .brand-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/tidyboxhub-logo.png" alt="TidyBoxHub Logo" />
+        <span>TidyBoxHub</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <a href="index.html" class="btn btn-primary btn-sm" data-i18n="back_home">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:52px 0;">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container" style="position:relative; z-index:2;">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="kicker">Brand System • Official Identity</span>
+      </div>
+      <h1 data-i18n="title">Swiss Origami — Selected Global Identity</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;" data-i18n="subtitle">
+        Unified across macOS, Windows, Android, and Web: crisp Obsidian Ink, Cobalt Blue precision, and clean geometric folds designed for global SaaS clarity.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="brand-grid">
+        <article class="brand-card active">
+          <img src="assets/brands/swiss-origami.png" alt="Swiss Origami Active Logo" />
+          <div>
+            <span class="brand-tag" data-i18n="active_tag">Active Production Identity (Web + Android + Desktop)</span>
+            <h3 style="margin:0 0 6px;" data-i18n="active_name">Swiss Origami</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.94rem;" data-i18n="active_desc">
+              Clean geometric white-and-cobalt folded paper mark on deep slate ink (#0D182A), paired with disciplined monochrome neutrals (#09090B / #FAFAFA) and a restrained Cobalt Blue accent (#2563EB).
+            </p>
+            <div class="swatch-row mono">
+              <span class="swatch"><i style="background:#09090B"></i>#09090B Ink</span>
+              <span class="swatch"><i style="background:#2563EB"></i>#2563EB Cobalt</span>
+              <span class="swatch"><i style="background:#FAFAFA"></i>#FAFAFA Canvas</span>
+              <span class="swatch"><i style="background:#FF5A36"></i>#FF5A36 Android Accent</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="brand-card">
+          <img src="assets/brands/neon-vault.png" alt="Neon Vault Concept" />
+          <div>
+            <span class="brand-tag muted" data-i18n="archive_tag">Archived Exploration</span>
+            <h3 style="margin:0 0 6px;">Neon Vault</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="b1_desc">
+              Developer-oriented dark hexagonal vault with high-contrast cyan and emerald laser slices.
+            </p>
+            <div class="swatch-row mono">
+              <span class="swatch"><i style="background:#050816"></i>#050816</span>
+              <span class="swatch"><i style="background:#06B6D4"></i>#06B6D4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="brand-card">
+          <img src="assets/brands/liquid-prism.png" alt="Liquid Prism Concept" />
+          <div>
+            <span class="brand-tag muted" data-i18n="archive_tag2">Archived Exploration</span>
+            <h3 style="margin:0 0 6px;">Liquid Prism</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="b2_desc">
+              Frosted glass isometric prism with translucent violet and sky refraction layers.
+            </p>
+            <div class="swatch-row mono">
+              <span class="swatch"><i style="background:#0B0B1A"></i>#0B0B1A</span>
+              <span class="swatch"><i style="background:#8B5CF6"></i>#8B5CF6</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="brand-card">
+          <img src="assets/brands/executive-brass.png" alt="Executive Brass Concept" />
+          <div>
+            <span class="brand-tag muted" data-i18n="archive_tag3">Archived Exploration</span>
+            <h3 style="margin:0 0 6px;">Executive Brass</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="b3_desc">
+              Matte charcoal emblem accented with brushed brass and copper for enterprise filing teams.
+            </p>
+            <div class="swatch-row mono">
+              <span class="swatch"><i style="background:#18181B"></i>#18181B</span>
+              <span class="swatch"><i style="background:#EAB308"></i>#EAB308</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const DICT = {
+        en: {
+          page_title: "Brand Identity — TidyBoxHub",
+          back_home: "Back to Home",
+          kicker: "Brand System • Official Identity",
+          title: "Swiss Origami — Selected Global Identity",
+          subtitle: "Unified across macOS, Windows, Android, and Web: crisp Obsidian Ink, Cobalt Blue precision, and clean geometric folds designed for global SaaS clarity.",
+          active_tag: "Active Production Identity (Web + Android + Desktop)",
+          active_name: "Swiss Origami",
+          active_desc: "Clean geometric white-and-cobalt folded paper mark on deep slate ink (#0D182A), paired with disciplined monochrome neutrals (#09090B / #FAFAFA) and a restrained Cobalt Blue accent (#2563EB).",
+          archive_tag: "Archived Exploration",
+          archive_tag2: "Archived Exploration",
+          archive_tag3: "Archived Exploration",
+          b1_desc: "Developer-oriented dark hexagonal vault with high-contrast cyan and emerald laser slices.",
+          b2_desc: "Frosted glass isometric prism with translucent violet and sky refraction layers.",
+          b3_desc: "Matte charcoal emblem accented with brushed brass and copper for enterprise filing teams."
+        },
+        ar: {
+          page_title: "الهوية البصرية — TidyBoxHub",
+          back_home: "العودة للرئيسية",
+          kicker: "نظام الهوية • التصميم المعتمد",
+          title: "Swiss Origami — الهوية العالمية المعتمدة",
+          subtitle: "هوية موحدة عبر أنظمة macOS وWindows وAndroid والويب: حبر داكن نقي مع أزرق كوبالت هندسي وتصميم طيّات نظيف يلائم تطبيقات SaaS العالمية.",
+          active_tag: "الهوية المعتمدة حالياً (الويب + أندرويد + سطح المكتب)",
+          active_name: "الأوريغامي السويسري (Swiss Origami)",
+          active_desc: "شعار هندسي أبيض وأزرق على خلفية كحلية داكنة (#0D182A) مع درجات محايدة منضبطة (#09090B / #FAFAFA) ولون كوبالت أساسي (#2563EB).",
+          archive_tag: "استكشاف سابق",
+          archive_tag2: "استكشاف سابق",
+          archive_tag3: "استكشاف سابق",
+          b1_desc: "تصميم خزنة سداسية داكنة بخطوط سيان وزمرد للمطورين.",
+          b2_desc: "منشور زجاجي ثلاثي الأبعاد بطبقات متوهجة بالبنفسجي والسماوي.",
+          b3_desc: "طابع مؤسسي فحمي مع تفاصيل نحاسية وذهبية لبيئات الشركات."
+        }
+      };
+
+      const cfg = window.TIDYBOXHUB_CONFIG || {};
+      let lang = "en";
+      try {
+        lang = localStorage.getItem("tidyboxhub_lang") || cfg.defaultLanguage || "en";
+      } catch (_e) {}
+
+      function apply(next) {
+        lang = next === "ar" ? "ar" : "en";
+        try { localStorage.setItem("tidyboxhub_lang", lang); } catch (_e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        const t = DICT[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.title = t.page_title;
+        document.getElementById("langToggleLabel").textContent = lang === "ar" ? "English" : "العربية";
+      }
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        apply(lang === "en" ? "ar" : "en");
+      });
+      apply(lang);
+    })();
+  </script>
+</body>
+</html>
